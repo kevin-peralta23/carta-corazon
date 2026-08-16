@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Para mi persona favorita ❤️</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                radial-gradient(circle at center, #671c55, #260027 60%, #0c0010);
+
+            font-family: Georgia, serif;
+            color: white;
+        }
+
+
+        /* =====================================
+           ESTRELLAS
+        ===================================== */
+
+        .estrellas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .estrella {
+            position: absolute;
+            color: white;
+
+            animation:
+                parpadear 2s infinite alternate;
+        }
+
+        @keyframes parpadear {
+
+            0% {
+                opacity: 0.2;
+                transform: scale(0.7);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.4);
+            }
+        }
+
+
+        /* =====================================
+           CORAZONES FLOTANDO
+        ===================================== */
+
+        .corazones {
+            position: fixed;
+            inset: 0;
+
+            overflow: hidden;
+
+            pointer-events: none;
+        }
+
+        .corazon-flotante {
+
+            position: absolute;
+
+            bottom: -50px;
+
+            animation: subir linear infinite;
+
+            opacity: 0.8;
+        }
+
+        @keyframes subir {
+
+            0% {
+                transform:
+                    translateY(0)
+                    rotate(0deg);
+
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.8;
+            }
+
+            90% {
+                opacity: 0.8;
+            }
+
+            100% {
+
+                transform:
+                    translateY(-110vh)
+                    rotate(360deg);
+
+                opacity: 0;
+            }
+        }
+
+
+        /* =====================================
+           CONTENEDOR
+        ===================================== */
+
+        .contenedor {
+
+            position: relative;
+
+            z-index: 10;
+
+            text-align: center;
+        }
+
+
+        /* =====================================
+           SOBRE
+        ===================================== */
+
+        .sobre {
+
+            position: relative;
+
+            width: 330px;
+            height: 220px;
+
+            margin: auto;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.5s;
+        }
+
+        .sobre:hover {
+
+            transform:
+                scale(1.05);
+        }
+
+
+        .base {
+
+            position: absolute;
+
+            width: 100%;
+            height: 100%;
+
+            background: #c62855;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 15px 40px rgba(0,0,0,0.5);
+        }
+
+
+        .tapa {
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 0;
+            height: 0;
+
+            border-left:
+                165px solid transparent;
+
+            border-right:
+                165px solid transparent;
+
+            border-top:
+                120px solid #e94d72;
+
+            transform-origin: top;
+
+            transition:
+                transform 1s ease;
+
+            z-index: 4;
+        }
+
+
+        /* =====================================
+           HOJA
+        ===================================== */
+
+        .hoja {
+
+            position: absolute;
+
+            width: 280px;
+            height: 190px;
+
+            background: #fff8fb;
+
+            left: 25px;
+            top: 15px;
+
+            border-radius: 5px;
+
+            color: #5c164b;
+
+            padding: 20px;
+
+            transform:
+                translateY(0);
+
+            transition:
+                transform 1s ease;
+
+            z-index: 2;
+        }
+
+
+        .sello {
+
+            position: absolute;
+
+            z-index: 6;
+
+            left: 50%;
+            top: 105px;
+
+            transform:
+                translate(-50%, -50%);
+
+            font-size: 55px;
+
+            transition:
+                opacity 0.5s;
+        }
+
+
+        /* =====================================
+           CARTA ABIERTA
+        ===================================== */
+
+        .abierto .tapa {
+
+            transform:
+                rotateX(180deg);
+        }
+
+        .abierto .hoja {
+
+            transform:
+                translateY(-170px);
+
+            z-index: 5;
+        }
+
+        .abierto .sello {
+
+            opacity: 0;
+        }
+
+
+        /* =====================================
+           MENSAJE
+        ===================================== */
+
+        .mensaje {
+
+            position: fixed;
+
+            inset: 0;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            flex-direction: column;
+
+            padding: 25px;
+
+            background:
+                rgba(20,0,20,0.94);
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition:
+                opacity 2s ease;
+
+            z-index: 20;
+
+            text-align: center;
+        }
+
+
+        .mensaje.mostrar {
+
+            opacity: 1;
+
+            visibility: visible;
+        }
+
+
+        /* =====================================
+           TEXTO PRINCIPAL
+        ===================================== */
+
+        .titulo {
+
+            font-size:
+                clamp(35px, 8vw, 70px);
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ff8fab,
+                    #ffffff,
+                    #ff4f81
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color:
+                transparent;
+
+            animation:
+                brillo 2s infinite alternate;
+        }
+
+
+        @keyframes brillo {
+
+            from {
+
+                filter:
+                    drop-shadow(
+                        0 0 5px #ff4f81
+                    );
+            }
+
+            to {
+
+                filter:
+                    drop-shadow(
+                        0 0 25px #ff4f81
+                    );
+            }
+        }
+
+
+        /* =====================================
+           TEXTO LETRA POR LETRA
+        ===================================== */
+
+        .letra {
+
+            display: inline-block;
+
+            opacity: 0;
+
+            animation:
+                aparecerLetra
+                0.5s forwards;
+        }
+
+        @keyframes aparecerLetra {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(20px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        /* =====================================
+           MY FAVORITE NURSE
+        ===================================== */
+
+        .nurse {
+
+            margin-top: 25px;
+
+            font-family:
+                "Brush Script MT",
+                cursive;
+
+            font-size:
+                clamp(25px, 6vw, 45px);
+
+            color: #ff9fbc;
+
+            text-shadow:
+                0 0 10px #ff4f81,
+                0 0 20px #ff4f81;
+        }
+
+
+        /* =====================================
+           MENSAJE
+        ===================================== */
+
+        .mensaje-texto {
+
+            max-width: 650px;
+
+            margin-top: 25px;
+
+            font-size:
+                clamp(18px, 4vw, 24px);
+
+            line-height: 1.7;
+
+            color: #fff;
+        }
+
+
+        /* =====================================
+           ROSAS
+        ===================================== */
+
+        .rosas {
+
+            margin-top: 20px;
+
+            font-size: 45px;
+
+            animation:
+                aparecerRosas 2s ease;
+        }
+
+        @keyframes aparecerRosas {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    scale(0);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    scale(1);
+            }
+        }
+
+
+        /* =====================================
+           BOTÓN TE AMO
+        ===================================== */
+
+        .boton-amor {
+
+            margin-top: 30px;
+
+            padding:
+                14px 30px;
+
+            border: none;
+
+            border-radius: 50px;
+
+            background:
+                linear-gradient(
+                    45deg,
+                    #ff416c,
+                    #ff4b8b
+                );
+
+            color: white;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 0 20px
+                rgba(255,65,108,0.7);
+
+            transition:
+                transform 0.3s;
+        }
+
+        .boton-amor:hover {
+
+            transform:
+                scale(1.1);
+        }
+
+
+        /* =====================================
+           CORAZONES DE EXPLOSIÓN
+        ===================================== */
+
+        .explosion {
+
+            position: fixed;
+
+            pointer-events: none;
+
+            font-size: 25px;
+
+            z-index: 100;
+
+            animation:
+                explosion 2s ease forwards;
+        }
+
+        @keyframes explosion {
+
+            0% {
+
+                transform:
+                    translate(0,0)
+                    scale(0.5);
+
+                opacity: 1;
+            }
+
+            100% {
+
+                transform:
+                    translate(
+                        var(--x),
+                        var(--y)
+                    )
+                    rotate(360deg)
+                    scale(1.5);
+
+                opacity: 0;
+            }
+        }
+
+
+        /* =====================================
+           MÚSICA
+        ===================================== */
+
+        .musica {
+
+            position: fixed;
+
+            bottom: 20px;
+            right: 20px;
+
+            z-index: 100;
+
+            background:
+                rgba(255,255,255,0.15);
+
+            color: white;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.3);
+
+            padding:
+                12px 18px;
+
+            border-radius:
+                30px;
+
+            cursor: pointer;
+
+            backdrop-filter:
+                blur(10px);
+        }
+
+
+        /* =====================================
+           CELULAR
+        ===================================== */
+
+        @media (max-width: 500px) {
+
+            .sobre {
+
+                width: 280px;
+                height: 190px;
+            }
+
+            .tapa {
+
+                border-left-width:
+                    140px;
+
+                border-right-width:
+                    140px;
+
+                border-top-width:
+                    105px;
+            }
+
+            .hoja {
+
+                width: 240px;
+
+                height: 165px;
+
+                left: 20px;
+            }
+
+            .abierto .hoja {
+
+                transform:
+                    translateY(-145px);
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         ESTRELLAS
+    ====================================== -->
+
+    <div
+        class="estrellas"
+        id="estrellas">
+    </div>
+
+
+    <!-- =====================================
+         CORAZONES
+    ====================================== -->
+
+    <div
+        class="corazones"
+        id="corazones">
+    </div>
+
+
+    <!-- =====================================
+         CARTA
+    ====================================== -->
+
+    <div
+        class="contenedor">
+
+        <div
+            class="sobre"
+            id="sobre"
+            onclick="abrirCarta()">
+
+            <div
+                class="base">
+            </div>
+
+
+            <div
+                class="hoja">
+
+                <h2>
+                    💌 Para ti
+                </h2>
+
+                <br>
+
+                <p>
+                    Tengo algo que decirte...
+                </p>
+
+            </div>
+
+
+            <div
+                class="tapa">
+            </div>
+
+
+            <div
+                class="sello">
+
+                ❤️
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         MENSAJE FINAL
+    ====================================== -->
+
+    <div
+        class="mensaje"
+        id="mensaje">
+
+
+        <h1
+            class="titulo"
+            id="titulo">
+        </h1>
+
+
+        <div
+            class="nurse">
+
+            My favorite nurse 🩺❤️
+
+        </div>
+
+
+        <div
+            class="rosas">
+
+            🌹 🌹 🌹
+
+        </div>
+
+
+        <p
+            class="mensaje-texto">
+
+            Hice esto especialmente para ti. 🥰
+
+            <br><br>
+
+            Porque eres una persona muy especial
+            para mí y quería recordarte cuánto te quiero.
+
+            ❤️
+
+            <br><br>
+
+            Espero que nunca olvides
+            lo importante que eres para mí.
+
+        </p>
+
+
+        <button
+            class="boton-amor"
+            onclick="teAmo()">
+
+            ❤️ Te amo ❤️
+
+        </button>
+
+
+    </div>
+
+
+    <!-- =====================================
+         MÚSICA
+    ====================================== -->
+
+    <button
+        class="musica"
+        onclick="reproducirMusica()">
+
+        🎵 Música
+
+    </button>
+
+
+    <audio
+        id="cancion"
+        loop>
+
+        <source
+            src="cancion.mp3"
+            type="audio/mpeg">
+
+    </audio>
+
+
+    <script>
+
+
+        /* =====================================
+           ESTRELLAS
+        ====================================== */
+
+        function crearEstrellas() {
+
+            const contenedor =
+                document.getElementById(
+                    "estrellas"
+                );
+
+
+            for (
+                let i = 0;
+                i < 60;
+                i++
+            ) {
+
+                const estrella =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                estrella.className =
+                    "estrella";
+
+
+                estrella.innerHTML =
+                    "✦";
+
+
+                estrella.style.left =
+                    Math.random() * 100 +
+                    "%";
+
+
+                estrella.style.top =
+                    Math.random() * 100 +
+                    "%";
+
+
+                estrella.style.fontSize =
+                    (5 +
+                    Math.random() * 15) +
+                    "px";
+
+
+                estrella.style.animationDelay =
+                    Math.random() * 3 +
+                    "s";
+
+
+                contenedor.appendChild(
+                    estrella
+                );
+            }
+        }
+
+
+        /* =====================================
+           CORAZONES
+        ====================================== */
+
+        function crearCorazones() {
+
+            const contenedor =
+                document.getElementById(
+                    "corazones"
+                );
+
+
+            const emojis = [
+                "❤️",
+                "💕",
+                "💗",
+                "💖",
+                "💘"
+            ];
+
+
+            for (
+                let i = 0;
+                i < 30;
+                i++
+            ) {
+
+                const corazon =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                corazon.className =
+                    "corazon-flotante";
+
+
+                corazon.innerHTML =
+                    emojis[
+                        Math.floor(
+                            Math.random() *
+                            emojis.length
+                        )
+                    ];
+
+
+                corazon.style.left =
+                    Math.random() * 100 +
+                    "%";
+
+
+                corazon.style.animationDuration =
+                    (5 +
+                    Math.random() * 8) +
+                    "s";
+
+
+                corazon.style.animationDelay =
+                    Math.random() * 8 +
+                    "s";
+
+
+                corazon.style.fontSize =
+                    (15 +
+                    Math.random() * 25) +
+                    "px";
+
+
+                contenedor.appendChild(
+                    corazon
+                );
+            }
+        }
+
+
+        /* =====================================
+           TEXTO LETRA POR LETRA
+        ====================================== */
+
+        function escribirTitulo() {
+
+            const texto =
+                "Te quiero mucho, corazón ❤️";
+
+
+            const titulo =
+                document.getElementById(
+                    "titulo"
+                );
+
+
+            titulo.innerHTML = "";
+
+
+            [...texto].forEach(
+                (caracter, indice) => {
+
+                    const span =
+                        document.createElement(
+                            "span"
+                        );
+
+
+                    span.className =
+                        "letra";
+
+
+                    span.innerHTML =
+                        caracter === " "
+                        ? "&nbsp;"
+                        : caracter;
+
+
+                    span.style.animationDelay =
+                        (indice * 0.08) +
+                        "s";
+
+
+                    titulo.appendChild(
+                        span
+                    );
+                }
+            );
+        }
+
+
+        /* =====================================
+           ABRIR CARTA
+        ====================================== */
+
+        function abrirCarta() {
+
+            const sobre =
+                document.getElementById(
+                    "sobre"
+                );
+
+
+            const mensaje =
+                document.getElementById(
+                    "mensaje"
+                );
+
+
+            sobre.classList.add(
+                "abierto"
+            );
+
+
+            setTimeout(
+                () => {
+
+                    mensaje.classList.add(
+                        "mostrar"
+                    );
+
+
+                    escribirTitulo();
+
+
+                    reproducirMusica();
+
+                },
+                1800
+            );
+        }
+
+
+        /* =====================================
+           MÚSICA
+        ====================================== */
+
+        function reproducirMusica() {
+
+            const cancion =
+                document.getElementById(
+                    "cancion"
+                );
+
+
+            cancion.play().catch(
+                () => {
+
+                    console.log(
+                        "El navegador necesita interacción."
+                    );
+
+                }
+            );
+        }
+
+
+        /* =====================================
+           BOTÓN TE AMO
+        ====================================== */
+
+        function teAmo() {
+
+            const emojis = [
+                "❤️",
+                "💕",
+                "💗",
+                "💖",
+                "💘",
+                "🥰"
+            ];
+
+
+            for (
+                let i = 0;
+                i < 80;
+                i++
+            ) {
+
+                const corazon =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                corazon.className =
+                    "explosion";
+
+
+                corazon.innerHTML =
+                    emojis[
+                        Math.floor(
+                            Math.random() *
+                            emojis.length
+                        )
+                    ];
+
+
+                corazon.style.left =
+                    "50%";
+
+
+                corazon.style.top =
+                    "50%";
+
+
+                const x =
+                    (Math.random() - 0.5)
+                    * window.innerWidth
+                    * 1.2;
+
+
+                const y =
+                    (Math.random() - 0.5)
+                    * window.innerHeight
+                    * 1.2;
+
+
+                corazon.style.setProperty(
+                    "--x",
+                    x + "px"
+                );
+
+
+                corazon.style.setProperty(
+                    "--y",
+                    y + "px"
+                );
+
+
+                corazon.style.animationDelay =
+                    Math.random() * 0.5 +
+                    "s";
+
+
+                document.body.appendChild(
+                    corazon
+                );
+
+
+                setTimeout(
+                    () => {
+
+                        corazon.remove();
+
+                    },
+                    2500
+                );
+            }
+        }
+
+
+        /* =====================================
+           INICIAR
+        ====================================== */
+
+        crearEstrellas();
+
+        crearCorazones();
+
+    </script>
+
+</body>
+</html>
